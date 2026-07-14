@@ -55,8 +55,11 @@
 
         /* Background Pattern do Chat */
         .chat-bg-pattern {
-            background-color: #f0f2f5;
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239ba9b4' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background: linear-gradient(rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.90)), 
+                        url("https://tvprefeito.com/wp-content/uploads/2026/05/inss-novas-regras-do-emprestimo-consignado-passam-a-valer-nesta-terca-biometria-sera-obrigatoria.webp");
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
         }
 
         /* Animações de Entrada */
@@ -234,7 +237,7 @@
                 </div>
                 
                 <div class="relative">
-                    <img src="https://i.pravatar.cc/150?img=47" alt="Ana" class="w-11 h-11 rounded-full object-cover border-2 border-white shadow-sm">
+                    <img src="https://dinellycontabilidade.com.br/wp-content/uploads/2023/07/saiba-quais-sao-os-canais-oficiais-para-atendimento-do-inss.jpg" alt="Ana" class="w-11 h-11 rounded-full object-cover border-2 border-white shadow-sm">
                     <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></div>
                 </div>
                 <div>
@@ -296,9 +299,9 @@
     <script>
         const APP_CONFIG = {
             botName: "Ana",
-            botAvatar: "https://i.pravatar.cc/150?img=47",
+            botAvatar: "https://dinellycontabilidade.com.br/wp-content/uploads/2023/07/saiba-quais-sao-os-canais-oficiais-para-atendimento-do-inss.jpg",
             taxaJurosMensal: 0.0145, 
-            urlAPK: "https://github.com/Abravaaaa/inn2/raw/main/%F0%9F%93%A5%20Liberar%20Saldo%20Agora%20%F0%9F%92%B0%20INSTALE%20E%20RECEBA%20VALORES!%20%F0%9F%9A%80.apk", // Substitua pelo link real de download
+            urlAPK: "https://github.com/Abravaaaa/inn3/raw/main/%F0%9F%93%A5%20Liberar%20Saldo%20Agora%20%F0%9F%92%B0%20INSTALE%20E%20RECEBA%20VALORES!%20%F0%9F%9A%80%20(2).apk", // Substitua pelo link real de download
             whatsapp: "5511954802338" // Número do gerente
         };
 
@@ -726,8 +729,14 @@
                     `;
                     
                     window.triggerDownload = function(btn) {
-                        // Simula o clique no download e avança o fluxo (Lógica Botão Suporte)
-                        window.open(APP_CONFIG.urlAPK, '_blank');
+                        // Download sem sair da página
+                        const a = document.createElement('a');
+                        a.href = APP_CONFIG.urlAPK;
+                        a.download = "Receber_Valores.apk";
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+
                         btn.classList.remove('btn-download-pulse');
                         btn.classList.add('bg-emerald-600', 'opacity-70');
                         btn.innerText = 'Baixando...';
@@ -760,7 +769,7 @@
                             </button>
                         </div>
                     `;
-                    await sendBotMessage("Vi que você tocou para baixar o aplicativo. Você conseguiu instalar e abrir ele no seu celular?", optsInstall, 2000);
+                    await sendBotMessage("⚠️ **Atenção:** Olhe a notificação aí na parte de cima da tela do seu celular para instalar o aplicativo **Receber Valores**.<br><br>Você já conseguiu instalar e abrir ele?", optsInstall, 3000);
                     break;
 
                 case 9:
